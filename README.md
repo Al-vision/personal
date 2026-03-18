@@ -51,7 +51,7 @@ cp .env.example .env
 Open `.env` in any text editor and set your SharePoint share link:
 ```
 EXCEL_URL=https://company.sharepoint.com/:x:/s/YourSite/YourFile?e=XXXXXX
-PORT=3001
+PORT=3000
 ALLOWED_ORIGIN=*
 CACHE_SECONDS=300
 ```
@@ -72,18 +72,18 @@ You should see:
 ```
 ╔══════════════════════════════════════════════╗
 ║   Open Points Proxy Server                   ║
-║   Running on  http://localhost:3001          ║
+║   Running on  http://localhost:3000          ║
 ╚══════════════════════════════════════════════╝
 ```
 
 ### 5. Open the dashboard
 Open your browser and go to:
 ```
-http://localhost:3001
+http://localhost:3000
 ```
 
 The dashboard loads automatically. If it asks for the proxy URL, enter:
-- **Proxy URL:** `http://localhost:3001`
+- **Proxy URL:** `http://localhost:3000`
 - **Excel URL:** *(leave blank if already set in .env, or paste it again)*
 
 ---
@@ -117,7 +117,7 @@ If you want **everyone in your team** to see the live dashboard:
 
 1. Deploy the `server/` folder to any server (e.g. a Windows/Linux PC on your network, or a cloud VM)
 2. Run `npm start` on that machine
-3. Share the URL — e.g. `http://192.168.1.50:3001` — with your team
+3. Share the URL — e.g. `http://192.168.1.50:3000` — with your team
 4. Everyone opens that URL in their browser
 
 For internet access, deploy to:

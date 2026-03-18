@@ -175,7 +175,7 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
     <h3>Configure your Excel connection</h3>
     <p>Enter the proxy server URL (where your Node.js server is running) and your SharePoint/OneDrive Excel share link.</p>
     <div class="setup-row">
-      <input type="url" id="proxy-url" placeholder="Proxy server URL  e.g. http://localhost:3001" value="http://localhost:3001">
+      <input type="url" id="proxy-url" placeholder="Proxy server URL  e.g. http://localhost:3000" value="http://localhost:3000">
       <input type="url" id="excel-url" placeholder="SharePoint/OneDrive share link  e.g. https://company.sharepoint.com/:x:/s/…">
       <button onclick="doSync()">Connect & Load</button>
     </div>
@@ -185,7 +185,7 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
         1. Unzip the package &amp; open terminal in <code>server/</code><br>
         2. Run <code>npm install</code><br>
         3. Copy <code>.env.example</code> → <code>.env</code>, paste your Excel URL<br>
-        4. Run <code>npm start</code>  →  server starts on port 3001
+        4. Run <code>npm start</code>  →  server starts on port 3000
       </div>
       <div class="info-box">
         <strong>Step 2 — Get your SharePoint share link</strong>
@@ -197,7 +197,7 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
       <div class="info-box">
         <strong>Step 3 — Open this dashboard</strong>
         Place <code>index.html</code> inside the <code>public/</code> folder<br>
-        then open <code>http://localhost:3001</code> in your browser.<br>
+        then open <code>http://localhost:3000</code> in your browser.<br>
         Data auto-refreshes every <strong>5 minutes</strong>.
       </div>
       <div class="info-box">
@@ -250,7 +250,7 @@ function priorityClass(p){ return {Critical:'p-critical',High:'p-high',Medium:'p
 
 // ── SYNC ──────────────────────────────────────────────────────────
 async function doSync(force = true) {
-  const proxyBase = (document.getElementById('proxy-url').value || 'http://localhost:3001').replace(/\/$/, '');
+  const proxyBase = (document.getElementById('proxy-url').value || 'http://localhost:3000').replace(/\/$/, '');
   const excelUrl  = document.getElementById('excel-url').value.trim();
   const btn = document.getElementById('sync-btn');
   const statusEl = document.getElementById('sync-status');

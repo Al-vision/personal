@@ -18,7 +18,7 @@ const axios   = require("axios");
 const XLSX    = require("xlsx");
 
 const app  = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 const ALLOWED_ORIGIN  = process.env.ALLOWED_ORIGIN  || "*";
 const CACHE_SECONDS   = parseInt(process.env.CACHE_SECONDS || "300");
 const EXCEL_URL_ENV   = process.env.EXCEL_URL || "";
