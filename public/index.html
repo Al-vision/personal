@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Open Points – March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #13161e;
+  --surface2: #1a1e28;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555a6a;
+  --accent: #4f8ef7;
+  --accent2: #2d5fc4;
+  --green: #22c55e; --green-bg: rgba(34,197,94,0.12);
+  --yellow: #f59e0b; --yellow-bg: rgba(245,158,11,0.12);
+  --red: #ef4444; --red-bg: rgba(239,68,68,0.12);
+  --nr: #6366f1; --nr-bg: rgba(99,102,241,0.12);
+  --p-critical: #f43f5e; --p-critical-bg: rgba(244,63,94,0.12);
+  --p-high: #f97316; --p-high-bg: rgba(249,115,22,0.12);
+  --p-medium: #3b82f6; --p-medium-bg: rgba(59,130,246,0.12);
+  --p-low: #6b7280; --p-low-bg: rgba(107,114,128,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 13px; }
+
+/* TOPBAR */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 200; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; max-width: 1600px; margin: 0 auto; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(79,142,247,0.2); animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 3px rgba(79,142,247,0.2)} 50%{box-shadow:0 0 0 6px rgba(79,142,247,0.08)} }
+.brand-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+.brand-sub { font-size: 11px; color: var(--text3); margin-left: 4px; }
+.topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.search-box { position: relative; }
+.search-box input { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 12px 7px 32px; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; width: 200px; outline: none; transition: border-color 0.2s; }
+.search-box input:focus { border-color: var(--accent); }
+.search-box input::placeholder { color: var(--text3); }
+.search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+select.ctrl { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 10px; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; outline: none; cursor: pointer; }
+select.ctrl option { background: #1a1e28; }
+.sync-btn { background: var(--accent2); border: none; border-radius: 8px; color: #fff; padding: 7px 14px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.2s; white-space: nowrap; }
+.sync-btn:hover { background: var(--accent); }
+.sync-btn.loading svg { animation: rotatefull 0.7s linear infinite; }
+@keyframes rotatefull { to { transform: rotate(360deg); } }
+#sync-status { font-size: 11px; color: var(--text3); white-space: nowrap; }
+
+/* SETUP PANEL */
+#setup-panel { background: #13161e; border-bottom: 1px solid var(--border2); padding: 20px 24px; }
+.setup-inner { max-width: 960px; margin: 0 auto; }
+.setup-inner h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.setup-inner p { font-size: 12px; color: var(--text2); margin-bottom: 14px; line-height: 1.6; }
+.setup-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.setup-row input { flex: 1; min-width: 260px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 9px 14px; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; }
+.setup-row input:focus { border-color: var(--accent); }
+.setup-row input::placeholder { color: var(--text3); }
+.setup-row button { background: var(--accent); border: none; border-radius: 8px; color: #fff; padding: 9px 20px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+.setup-row button:hover { background: #6aa3ff; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media(max-width:640px) { .info-grid { grid-template-columns: 1fr; } }
+.info-box { background: rgba(79,142,247,0.06); border: 1px solid rgba(79,142,247,0.18); border-radius: 8px; padding: 12px 14px; font-size: 11.5px; color: var(--text2); line-height: 1.8; }
+.info-box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 12px; }
+.info-box code { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 11px; color: #a0c4ff; }
+
+/* SUMMARY */
+.summary-strip { max-width: 1600px; margin: 20px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; position: relative; overflow: hidden; }
+.sum-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c); }
+.sum-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--c); line-height: 1; }
+.sum-label { font-size: 11px; color: var(--text2); margin-top: 4px; }
+
+/* MODULE TABS */
+.module-tabs { max-width: 1600px; margin: 16px auto 0; padding: 0 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+.mod-tab { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+.mod-tab:hover { border-color: var(--border2); color: var(--text); }
+.mod-tab.active { background: var(--c); border-color: var(--c); color: #fff; }
+.mod-tab .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.mod-tab.active .dot { background: rgba(255,255,255,0.6); }
+.mod-tab .cnt { font-size: 11px; opacity: 0.7; }
+
+/* MAIN */
+.main { max-width: 1600px; margin: 16px auto 40px; padding: 0 24px; }
+.section-block { margin-bottom: 28px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.section-bar { width: 3px; height: 20px; border-radius: 2px; background: var(--c); }
+.section-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; }
+.section-count { background: var(--surface2); border-radius: 20px; padding: 2px 9px; font-size: 11px; color: var(--text2); }
+.section-stats { margin-left: auto; display: flex; gap: 6px; }
+.mini-stat { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+
+/* TABLE */
+.tbl-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; min-width: 1080px; }
+thead tr { background: var(--surface2); border-bottom: 1px solid var(--border2); }
+thead th { padding: 10px 12px; text-align: left; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+td { padding: 10px 12px; color: var(--text); vertical-align: top; font-size: 12px; line-height: 1.5; }
+td.sr { color: var(--text3); font-size: 11px; width: 36px; }
+td.disc { max-width: 190px; font-weight: 500; }
+td.gap { max-width: 210px; color: var(--text2); font-size: 11.5px; }
+td.remarks-td { max-width: 170px; color: var(--text2); font-size: 11.5px; font-style: italic; }
+td.resp { font-size: 11px; color: var(--accent); font-family: monospace; white-space: nowrap; }
+td.date { white-space: nowrap; font-size: 11.5px; color: var(--text2); }
+td.review-td { white-space: nowrap; font-size: 11.5px; color: var(--green); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+.s-green  { background: var(--green-bg);       color: var(--green); }
+.s-yellow { background: var(--yellow-bg);      color: var(--yellow); }
+.s-red    { background: var(--red-bg);         color: var(--red); }
+.s-nr     { background: var(--nr-bg);          color: var(--nr); }
+.p-critical { background: var(--p-critical-bg); color: var(--p-critical); }
+.p-high     { background: var(--p-high-bg);     color: var(--p-high); }
+.p-medium   { background: var(--p-medium-bg);   color: var(--p-medium); }
+.p-low      { background: var(--p-low-bg);      color: var(--p-low); }
+
+/* STATES */
+.full-state { text-align: center; padding: 60px 20px; color: var(--text3); }
+.full-state .ico { width: 56px; height: 56px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+.full-state h3 { font-family: 'Syne', sans-serif; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.full-state p { font-size: 13px; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+.full-state .err { color: var(--red); font-size: 12px; margin-top: 10px; background: var(--red-bg); padding: 8px 14px; border-radius: 8px; display: inline-block; max-width: 480px; }
+
+footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span class="brand-name">PROJECT OPEN POINTS</span>
+      <span class="brand-sub">MARCH 2026</span>
+    </div>
+    <div class="topbar-controls">
+      <div class="search-box">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search points…" oninput="applyFilters()">
+      </div>
+      <select class="ctrl" id="status-filter" onchange="applyFilters()">
+        <option value="">All Status</option>
+        <option>Green</option><option>Yellow</option><option>Red</option><option>Not Required</option>
+      </select>
+      <select class="ctrl" id="priority-filter" onchange="applyFilters()">
+        <option value="">All Priority</option>
+        <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+      </select>
+      <select class="ctrl" id="resp-filter" onchange="applyFilters()">
+        <option value="">All Responsibility</option>
+      </select>
+      <span id="sync-status"></span>
+      <button class="sync-btn" id="sync-btn" onclick="doSync()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Sync Excel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP PANEL -->
+<div id="setup-panel">
+  <div class="setup-inner">
+    <h3>Configure your Excel connection</h3>
+    <p>Enter the proxy server URL (where your Node.js server is running) and your SharePoint/OneDrive Excel share link.</p>
+    <div class="setup-row">
+      <input type="url" id="proxy-url" placeholder="Proxy server URL  e.g. http://localhost:3001" value="http://localhost:3001">
+      <input type="url" id="excel-url" placeholder="SharePoint/OneDrive share link  e.g. https://company.sharepoint.com/:x:/s/…">
+      <button onclick="doSync()">Connect & Load</button>
+    </div>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Step 1 — Start the proxy server</strong>
+        1. Unzip the package &amp; open terminal in <code>server/</code><br>
+        2. Run <code>npm install</code><br>
+        3. Copy <code>.env.example</code> → <code>.env</code>, paste your Excel URL<br>
+        4. Run <code>npm start</code>  →  server starts on port 3001
+      </div>
+      <div class="info-box">
+        <strong>Step 2 — Get your SharePoint share link</strong>
+        Open your Excel in OneDrive/SharePoint<br>
+        → <code>Share</code> → <code>Copy Link</code><br>
+        → Choose <strong>"Anyone with link can view"</strong><br>
+        → Paste the link in the field above
+      </div>
+      <div class="info-box">
+        <strong>Step 3 — Open this dashboard</strong>
+        Place <code>index.html</code> inside the <code>public/</code> folder<br>
+        then open <code>http://localhost:3001</code> in your browser.<br>
+        Data auto-refreshes every <strong>5 minutes</strong>.
+      </div>
+      <div class="info-box">
+        <strong>Excel column headers required</strong>
+        <code>Sr. No</code> · <code>Project Name</code> · <code>Stakeholder HoD</code><br>
+        <code>Discussion Points</code> · <code>Responsibility</code> · <code>Approval</code><br>
+        <code>QA</code> · <code>Gap / Action Point</code> · <code>Target Date</code><br>
+        <code>Status</code> · <code>Review</code> · <code>Remarks</code> · <code>Priority</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-strip" id="summary-strip"></div>
+<!-- TABS -->
+<div class="module-tabs" id="module-tabs"></div>
+<!-- MAIN -->
+<div class="main" id="main-content">
+  <div class="full-state" id="idle-state">
+    <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M8 8h8M8 16h5"/></svg></div>
+    <h3>No data loaded yet</h3>
+    <p>Enter your proxy server URL and Excel share link above, then click <strong>Connect &amp; Load</strong>.</p>
+  </div>
+</div>
+
+<footer>Project Open Points Dashboard &bull; Data via Node.js proxy from SharePoint/OneDrive Excel &bull; Auto-refresh every 5 min</footer>
+
+<script>
+const MODULE_COLORS = {
+  "Export":"#06b6d4","Transport":"#8b5cf6","Revenue Machine":"#10b981",
+  "SharangaAI Backend":"#f59e0b","SharangaAI Frontend":"#ec4899",
+  "AutoRack":"#3b82f6","Import":"#ef4444"
+};
+function modColor(m) {
+  for (const [k,v] of Object.entries(MODULE_COLORS)) {
+    if (m && m.toLowerCase().includes(k.toLowerCase())) return v;
+  }
+  return "#4f8ef7";
+}
+
+let allData = [];
+let activeModule = "All";
+let autoTimer = null;
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function statusClass(s){ return {Green:'s-green',Yellow:'s-yellow',Red:'s-red','Not Required':'s-nr'}[s]||''; }
+function statusDot(s){ return {Green:'var(--green)',Yellow:'var(--yellow)',Red:'var(--red)','Not Required':'var(--nr)'}[s]||'var(--text3)'; }
+function priorityClass(p){ return {Critical:'p-critical',High:'p-high',Medium:'p-medium',Low:'p-low'}[p]||''; }
+
+// ── SYNC ──────────────────────────────────────────────────────────
+async function doSync(force = true) {
+  const proxyBase = (document.getElementById('proxy-url').value || 'http://localhost:3001').replace(/\/$/, '');
+  const excelUrl  = document.getElementById('excel-url').value.trim();
+  const btn = document.getElementById('sync-btn');
+  const statusEl = document.getElementById('sync-status');
+
+  btn.classList.add('loading');
+  statusEl.textContent = 'Syncing…';
+
+  let apiUrl = proxyBase + '/api/data';
+  if (excelUrl) apiUrl += '?url=' + encodeURIComponent(excelUrl);
+  if (force)    apiUrl += (apiUrl.includes('?') ? '&' : '?') + 'refresh=1';
+
+  try {
+    const res = await fetch(apiUrl, { cache: 'no-store' });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    allData = json.data || [];
+    document.getElementById('setup-panel').style.display = 'none';
+    document.getElementById('idle-state') && (document.getElementById('idle-state').style.display = 'none');
+    statusEl.textContent = `Synced ${new Date().toLocaleTimeString()} · ${allData.length} rows`;
+    localStorage.setItem('op_proxy', proxyBase);
+    localStorage.setItem('op_excel', excelUrl);
+    buildRespFilter();
+    render();
+    scheduleAuto(proxyBase, excelUrl);
+  } catch (err) {
+    statusEl.textContent = '';
+    showError(err.message, proxyBase);
+  } finally {
+    btn.classList.remove('loading');
+  }
+}
+
+function showError(msg, proxyBase) {
+  const mc = document.getElementById('main-content');
+  const isConnRefused = msg.includes('Failed to fetch') || msg.includes('ERR_CONNECTION_REFUSED') || msg.includes('ECONNREFUSED');
+  mc.innerHTML = `<div class="full-state">
+    <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <h3>Connection failed</h3>
+    ${isConnRefused
+      ? `<p>Could not reach the proxy server at <code style="color:#a0c4ff">${esc(proxyBase)}</code>.<br>Make sure you have started it with <code style="color:#a0c4ff">npm start</code> inside the <code>server/</code> folder.</p>`
+      : `<p>The proxy returned an error.</p>`}
+    <div class="err">${esc(msg)}</div>
+  </div>`;
+}
+
+function scheduleAuto(proxy, excel) {
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = setInterval(() => doSync(false), 5 * 60 * 1000);
+}
+
+// ── FILTERS + RENDER ─────────────────────────────────────────────
+function buildRespFilter() {
+  const resps = [...new Set(allData.map(d => d.responsibility))].filter(Boolean).sort();
+  const sel = document.getElementById('resp-filter');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All Responsibility</option>' + resps.map(r => `<option ${r===cur?'selected':''}>${r}</option>`).join('');
+}
+
+function getFiltered() {
+  const q   = document.getElementById('search-input').value.toLowerCase();
+  const sf  = document.getElementById('status-filter').value;
+  const pf  = document.getElementById('priority-filter').value;
+  const rf  = document.getElementById('resp-filter').value;
+  return allData.filter(d => {
+    if (activeModule !== 'All' && d.module !== activeModule) return false;
+    if (sf && d.status !== sf) return false;
+    if (pf && d.priority !== pf) return false;
+    if (rf && d.responsibility !== rf) return false;
+    if (q) { const hay = [d.discussion,d.gap,d.remarks,d.responsibility,d.stakeholder,d.module].join(' ').toLowerCase(); if (!hay.includes(q)) return false; }
+    return true;
+  });
+}
+
+function applyFilters() { if (allData.length) render(); }
+
+function render() {
+  const filtered = getFiltered();
+  buildSummary(filtered);
+  buildTabs();
+
+  const mc = document.getElementById('main-content');
+  if (!filtered.length) {
+    mc.innerHTML = `<div class="full-state"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>No results</h3><p>Try adjusting your filters or search term.</p></div>`;
+    return;
+  }
+  mc.innerHTML = '';
+
+  const modules = activeModule === 'All'
+    ? [...new Set(filtered.map(d => d.module))]
+    : [activeModule];
+
+  modules.forEach(mod => {
+    const rows = filtered.filter(d => d.module === mod);
+    if (!rows.length) return;
+    const col = modColor(mod);
+    const g = rows.filter(r => r.status === 'Green').length;
+    const y = rows.filter(r => r.status === 'Yellow').length;
+    const r = rows.filter(r => r.status === 'Red').length;
+
+    const block = document.createElement('div');
+    block.className = 'section-block';
+    block.innerHTML = `
+      <div class="section-header">
+        <div class="section-bar" style="background:${col}"></div>
+        <span class="section-title" style="color:${col}">${esc(mod)}</span>
+        <span class="section-count">${rows.length} points</span>
+        <div class="section-stats">
+          <span class="mini-stat" style="background:var(--green-bg);color:var(--green)">✓ ${g}</span>
+          <span class="mini-stat" style="background:var(--yellow-bg);color:var(--yellow)">◐ ${y}</span>
+          <span class="mini-stat" style="background:var(--red-bg);color:var(--red)">✗ ${r}</span>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Discussion Point</th><th>Stakeholder</th>
+            <th>Responsibility</th><th>QA</th><th>Gap / Action Point</th>
+            <th>Target Date</th><th>Status</th><th>Review</th><th>Remarks</th><th>Priority</th>
+          </tr></thead>
+          <tbody>${rows.map(row => `
+            <tr>
+              <td class="sr">${esc(row.sr)}</td>
+              <td class="disc">${esc(row.discussion)}</td>
+              <td>${esc(row.stakeholder)}</td>
+              <td class="resp">${esc(row.responsibility)}</td>
+              <td class="resp" style="color:var(--text2)">${esc(row.qa)}</td>
+              <td class="gap">${esc(row.gap)}</td>
+              <td class="date">${esc(row.target)}</td>
+              <td><span class="badge ${statusClass(row.status)}"><span class="badge-dot" style="background:${statusDot(row.status)}"></span>${esc(row.status)}</span></td>
+              <td class="review-td">${esc(row.review)}</td>
+              <td class="remarks-td">${esc(row.remarks)}</td>
+              <td><span class="badge ${priorityClass(row.priority)}">${esc(row.priority)}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    mc.appendChild(block);
+  });
+}
+
+function buildSummary(data) {
+  const cards = [
+    {label:'Total Points', num:data.length, c:'#4f8ef7'},
+    {label:'Completed', num:data.filter(d=>d.status==='Green').length, c:'var(--green)'},
+    {label:'In Progress', num:data.filter(d=>d.status==='Yellow').length, c:'var(--yellow)'},
+    {label:'Blocked / Open', num:data.filter(d=>d.status==='Red').length, c:'var(--red)'},
+    {label:'Critical', num:data.filter(d=>d.priority==='Critical').length, c:'var(--p-critical)'},
+    {label:'High Priority', num:data.filter(d=>d.priority==='High').length, c:'var(--p-high)'},
+  ];
+  document.getElementById('summary-strip').innerHTML = cards.map(c =>
+    `<div class="sum-card" style="--c:${c.c}"><div class="sum-num">${c.num}</div><div class="sum-label">${c.label}</div></div>`
+  ).join('');
+}
+
+function buildTabs() {
+  const modules = ['All', ...new Set(allData.map(d => d.module))];
+  document.getElementById('module-tabs').innerHTML = modules.map(m => {
+    const col = m === 'All' ? '#4f8ef7' : modColor(m);
+    const cnt = m === 'All' ? allData.length : allData.filter(d => d.module === m).length;
+    return `<button class="mod-tab ${activeModule===m?'active':''}" style="--c:${col}" onclick="setModule('${m.replace(/'/g,"\\'")}')">
+      <span class="dot"></span>${esc(m)}<span class="cnt">${cnt}</span>
+    </button>`;
+  }).join('');
+}
+
+function setModule(m) { activeModule = m; render(); }
+
+// Restore on load
+window.addEventListener('DOMContentLoaded', () => {
+  const p = localStorage.getItem('op_proxy');
+  const e = localStorage.getItem('op_excel');
+  if (p) document.getElementById('proxy-url').value = p;
+  if (e) document.getElementById('excel-url').value = e;
+  if (p || e) doSync(false);
+});
+</script>
+</body>
+</html>
