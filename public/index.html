@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Open Points – March 2026</title>
+<title>Open Points Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -142,7 +143,6 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
     <div class="brand">
       <div class="brand-dot"></div>
       <span class="brand-name">PROJECT OPEN POINTS</span>
-      <span class="brand-sub">MARCH 2026</span>
     </div>
     <div class="topbar-controls">
       <div class="search-box">
@@ -175,7 +175,7 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
     <h3>Configure your Excel connection</h3>
     <p>Enter the proxy server URL (where your Node.js server is running) and your SharePoint/OneDrive Excel share link.</p>
     <div class="setup-row">
-      <input type="url" id="proxy-url" placeholder="Proxy server URL  e.g. http://localhost:3000" value="http://localhost:3000">
+      <input type="url" id="proxy-url" placeholder="Proxy server URL (leave blank for same host)" value="">
       <input type="url" id="excel-url" placeholder="SharePoint/OneDrive share link  e.g. https://company.sharepoint.com/:x:/s/…">
       <button onclick="doSync()">Connect & Load</button>
     </div>
@@ -224,7 +224,7 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3)
   </div>
 </div>
 
-<footer>Project Open Points Dashboard &bull; Data via Node.js proxy from SharePoint/OneDrive Excel &bull; Auto-refresh every 5 min</footer>
+<footer>Open Points Dashboard: a read-only viewer for Excel files on SharePoint or OneDrive.</footer>
 
 <script>
 const MODULE_COLORS = {
@@ -250,7 +250,7 @@ function priorityClass(p){ return {Critical:'p-critical',High:'p-high',Medium:'p
 
 // ── SYNC ──────────────────────────────────────────────────────────
 async function doSync(force = true) {
-  const proxyBase = (document.getElementById('proxy-url').value || 'http://localhost:3000').replace(/\/$/, '');
+  const proxyBase = (document.getElementById('proxy-url').value || '').replace(/\/$/, '');
   const excelUrl  = document.getElementById('excel-url').value.trim();
   const btn = document.getElementById('sync-btn');
   const statusEl = document.getElementById('sync-status');
@@ -291,10 +291,10 @@ function showError(msg, proxyBase) {
   const isConnRefused = msg.includes('Failed to fetch') || msg.includes('ERR_CONNECTION_REFUSED') || msg.includes('ECONNREFUSED');
   mc.innerHTML = `<div class="full-state">
     <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-    <h3>Connection failed</h3>
+    <h3>Connection Failed</h3>
     ${isConnRefused
       ? `<p>Could not reach the proxy server at <code style="color:#a0c4ff">${esc(proxyBase)}</code>.<br>Make sure you have started it with <code style="color:#a0c4ff">npm start</code> inside the <code>server/</code> folder.</p>`
-      : `<p>The proxy returned an error.</p>`}
+      : `<p>The proxy returned an error. Please check the server logs for more details.</p>`}
     <div class="err">${esc(msg)}</div>
   </div>`;
 }
